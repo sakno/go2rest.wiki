@@ -1,3 +1,3 @@
 Look at the following articles:
-* [Quick Start Guide] has step-by-step example of how wrap command-line programs into REST service
-* [Supported RAML features] describes a set of supported RAML features
+* [Quick Start Guide](QuickStartGuide) has step-by-step example of how wrap command-line programs into REST service
+* [Supported RAML features](RAMLFeatures) describes a set of supported RAML features
