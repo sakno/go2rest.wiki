@@ -51,18 +51,14 @@ annotationTypes:
         body:
           text/plain:
             type: string
-/convert/html2pdf:
-  post:
-    (command-pattern): pandoc {{.body}} -t latex
-    body:
-      text/html:
-        description: HTML content to be converted into PDF file
-        type: file
-    responses:
-      200:
-        description: OK
-        (exitCode): 0
+      400:
+        description: Bad request
+        (exitCode): 1
         body:
-          application/pdf:
-            type: file
+          text/plain:
+            type: string
+```
+Save this model into file `example.raml` and run the program as `go2rest -port 3535 ./example.raml`. Now memory status can be obtained in the following way:
+```
+ wget -qO- http://localhost:3535/memory
 ```
