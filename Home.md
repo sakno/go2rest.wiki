@@ -34,6 +34,19 @@ baseUri: http://localhost
 annotationTypes:
   exitCode: integer
   command-pattern: string
+/convert/md-to-html:
+  post:
+    (command-pattern): pandoc -f markdown_github -t html --html-q-tags {{.body}}
+    body:
+      text/markdown:
+        type: file
+    responses:
+      200:
+        description: OK
+        (exitCode): 0
+        body:
+          text/html:
+            type: file
 /memory:
   get:
     queryParameters:
@@ -41,6 +54,7 @@ annotationTypes:
         type: string
         required: false
         default: m
+        enum: [m, k, g]
         description: | 
           Unit of measurement. Possible values: m (megabytes), k (kilobytes), g (gigabytes)
     (command-pattern): free -{{.uom}}
@@ -61,4 +75,5 @@ annotationTypes:
 Save this model into file `example.raml` and run the program as `go2rest -port 3535 ./example.raml`. Now memory status can be obtained in the following way:
 ```
  wget -qO- http://localhost:3535/memory
+ wget -qO - -S --header="Content-Type: text/markdown" --post-file ./README.md http://localhost:3535/convert/md-to-html
 ```
